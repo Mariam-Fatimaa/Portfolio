@@ -15,7 +15,7 @@
 <!-- <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-preview.png"> (1200x630, add once deployed) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Silkscreen&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -151,6 +151,19 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.f
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s)});
 const b=document.getElementById('copy-email');
 if(b)b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.email);b.textContent='Copied ✓'}catch{b.textContent='Select & copy the address'}setTimeout(()=>b.textContent='Copy email',2200)});
+})();
+</script>
+<script>
+/* Pixel cursor name tag */
+(()=>{
+if(!matchMedia('(pointer:fine)').matches)return;
+const tag=document.createElement('div');tag.className='cursor-tag';tag.textContent='Mariam';tag.setAttribute('aria-hidden','true');document.body.appendChild(tag);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tx=0,ty=0,x=0,y=0,raf=0;
+const loop=()=>{x+=(tx-x)*(calm?1:.22);y+=(ty-y)*(calm?1:.22);tag.style.transform=`translate(${x+16}px,${y+26}px)`;raf=(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3)?requestAnimationFrame(loop):0};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;tx=e.clientX;ty=e.clientY;if(!tag.classList.contains('on')){x=tx;y=ty;tag.classList.add('on')}if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+document.documentElement.addEventListener('mouseleave',()=>tag.classList.remove('on'));
+document.addEventListener('mouseover',e=>{const t=e.target.closest('.polaroid,a,button');tag.textContent=!t?'Hire Me!':t.closest('.polaroid')?'Hello!, That\'s me!':'Click me'});
 })();
 </script>
 </body>
