@@ -9,8 +9,16 @@
     --serif: 'Instrument Serif', Georgia, serif;
     --sans: 'Manrope', sans-serif
 }
-:root{--navh:88px}
-@media(max-width:680px){:root{--navh:74px}}
+
+:root {
+    --navh: 88px
+}
+
+@media(max-width:680px) {
+    :root {
+        --navh: 74px
+    }
+}
 
 * {
     box-sizing: border-box
@@ -1286,168 +1294,460 @@ button,
     align-items: center;
     gap: clamp(48px, 7vw, 130px)
 }
+
 /* ==========================================================
    HERO v3 — two-column intro + hanging Polaroid
    APPEND this block to the very end of style.css.
    ========================================================== */
 
 /* let the thread rise above the hero into the nav area (horizontal overflow still clipped) */
-.hero{overflow-x:clip;overflow-y:visible}
+.hero {
+    overflow-x: clip;
+    overflow-y: visible
+}
 
-.hero-copy{position:relative;z-index:2;max-width:56%;display:flex;flex-direction:column;align-items:flex-start}
-.hero h1{font-size:clamp(44px,6.4vw,104px);margin-top:28px}
-.hero-description{max-width:490px}
-.hero-description strong{font-weight:700;color:var(--ink)}
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 56%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start
+}
+
+.hero h1 {
+    font-size: clamp(44px, 6.4vw, 104px);
+    margin-top: 28px
+}
+
+.hero-description {
+    max-width: 490px
+}
+
+.hero-description strong {
+    font-weight: 700;
+    color: var(--ink)
+}
 
 /* ---------- hanging Polaroid ---------- */
-.hang{
-  --pw:clamp(220px,23vw,430px);
-  --thread:calc(var(--navh) + 54px);
-  position:absolute;top:calc(var(--navh) * -1);right:8%;
-  width:var(--pw);z-index:3;pointer-events:none;
+.hang {
+    --pw: clamp(220px, 23vw, 430px);
+    --thread: calc(var(--navh) + 54px);
+    position: absolute;
+    top: calc(var(--navh) * -1);
+    right: 8%;
+    width: var(--pw);
+    z-index: 3;
+    pointer-events: none;
 }
-.swing{position:relative;transform-origin:50% 0;animation:swing 7.5s ease-in-out infinite;will-change:transform}
-.thread{display:block;width:1.5px;height:var(--thread);margin:0 auto;background:linear-gradient(#b9beb8,#7d837e)}
+
+.swing {
+    position: relative;
+    transform-origin: 50% 0;
+    animation: swing 7.5s ease-in-out infinite;
+    will-change: transform
+}
+
+.thread {
+    display: block;
+    width: 1.5px;
+    height: var(--thread);
+    margin: 0 auto;
+    background: linear-gradient(#b9beb8, #7d837e)
+}
 
 /* binder clip + wire ring */
-.clip{position:relative;z-index:3;display:block;width:clamp(34px,3vw,46px);aspect-ratio:2/1;margin:0 auto calc(clamp(34px,3vw,46px) / -4);
-  background:linear-gradient(#34373a,#0e100f);border-radius:3px 3px 1px 1px;box-shadow:0 3px 6px #0003}
-.clip:before{content:'';position:absolute;left:50%;top:-82%;width:48%;height:90%;transform:translateX(-50%);
-  border:2px solid #a9aeab;border-bottom:0;border-radius:99px 99px 0 0}
-.clip:after{content:'';position:absolute;left:12%;right:12%;top:0;height:2px;background:#ffffff26}
-
-.polaroid{
-  position:relative;margin:0;pointer-events:auto;cursor:grab;
-  padding:clamp(10px,1.2vw,18px) clamp(10px,1.2vw,18px) 0;
-  background:linear-gradient(160deg,#fffefb,#f3f1ea);
-  border-radius:3px;
-  box-shadow:0 1px 1px #0000001a,0 8px 14px -4px #1c1f1c26,0 34px 52px -14px #1c1f1c4d,inset 0 0 0 1px #ffffffb3;
-  transform-origin:50% 0;rotate:-3deg;
-  animation:cardSway 5.8s ease-in-out infinite;
-  transition:rotate .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
-}
-.polaroid:hover{rotate:2deg;box-shadow:0 1px 1px #0000001a,0 10px 18px -4px #1c1f1c2e,0 44px 60px -14px #1c1f1c52}
-.polaroid:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(120% 80% at 20% 0%,#ffffff55,transparent 55%)}
-
-.photo{position:relative;aspect-ratio:1/1;overflow:hidden;background:#e5e0f4;
-  box-shadow:inset 0 0 0 1px #0000001f,inset 0 2px 10px #0000001c}
-.photo:before{content:'';position:absolute;inset:0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='15' fill='%23beb7dc'/%3E%3Cpath d='M18 100c0-22 14-34 32-34s32 12 32 34z' fill='%23beb7dc'/%3E%3C/svg%3E") center/78% no-repeat,
-  linear-gradient(160deg,#efeafb,#d9d2f2)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;filter:saturate(.96) contrast(1.02)}
-.photo:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 32px #00000020}
-
-.polaroid figcaption{
-  display:flex;align-items:center;justify-content:center;
-  height:clamp(58px,6.6vw,96px);
-  font:600 clamp(19px,2.15vw,31px)/1 'Caveat','Segoe Script','Bradley Hand',cursive;
-  color:#383c4a;letter-spacing:.01em;transform:rotate(-1.2deg);text-align:center;
+.clip {
+    position: relative;
+    z-index: 3;
+    display: block;
+    width: clamp(34px, 3vw, 46px);
+    aspect-ratio: 2/1;
+    margin: 0 auto calc(clamp(34px, 3vw, 46px) / -4);
+    background: linear-gradient(#34373a, #0e100f);
+    border-radius: 3px 3px 1px 1px;
+    box-shadow: 0 3px 6px #0003
 }
 
-@keyframes swing{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
-@keyframes cardSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.clip:before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -82%;
+    width: 48%;
+    height: 90%;
+    transform: translateX(-50%);
+    border: 2px solid #a9aeab;
+    border-bottom: 0;
+    border-radius: 99px 99px 0 0
+}
+
+.clip:after {
+    content: '';
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 0;
+    height: 2px;
+    background: #ffffff26
+}
+
+.polaroid {
+    position: relative;
+    margin: 0;
+    pointer-events: auto;
+    cursor: grab;
+    padding: clamp(10px, 1.2vw, 18px) clamp(10px, 1.2vw, 18px) 0;
+    background: linear-gradient(160deg, #fffefb, #f3f1ea);
+    border-radius: 3px;
+    box-shadow: 0 1px 1px #0000001a, 0 8px 14px -4px #1c1f1c26, 0 34px 52px -14px #1c1f1c4d, inset 0 0 0 1px #ffffffb3;
+    transform-origin: 50% 0;
+    rotate: -3deg;
+    animation: cardSway 5.8s ease-in-out infinite;
+    transition: rotate .7s cubic-bezier(.2, .8, .2, 1), box-shadow .5s;
+}
+
+.polaroid:hover {
+    rotate: 2deg;
+    box-shadow: 0 1px 1px #0000001a, 0 10px 18px -4px #1c1f1c2e, 0 44px 60px -14px #1c1f1c52
+}
+
+.polaroid:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120% 80% at 20% 0%, #ffffff55, transparent 55%)
+}
+
+.photo {
+    position: relative;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background: #e5e0f4;
+    box-shadow: inset 0 0 0 1px #0000001f, inset 0 2px 10px #0000001c
+}
+
+.photo:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='38' r='15' fill='%23beb7dc'/%3E%3Cpath d='M18 100c0-22 14-34 32-34s32 12 32 34z' fill='%23beb7dc'/%3E%3C/svg%3E") center/78% no-repeat,
+        linear-gradient(160deg, #efeafb, #d9d2f2)
+}
+
+.photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+    filter: saturate(.96) contrast(1.02)
+}
+
+.photo:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 32px #00000020
+}
+
+.polaroid figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(58px, 6.6vw, 96px);
+    font: 600 clamp(19px, 2.15vw, 31px)/1 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+    color: #383c4a;
+    letter-spacing: .01em;
+    transform: rotate(-1.2deg);
+    text-align: center;
+}
+
+@keyframes swing {
+
+    0%,
+    100% {
+        transform: rotate(-1.1deg)
+    }
+
+    50% {
+        transform: rotate(1.1deg)
+    }
+}
+
+@keyframes cardSway {
+
+    0%,
+    100% {
+        transform: rotate(-1.6deg)
+    }
+
+    50% {
+        transform: rotate(1.6deg)
+    }
+}
 
 /* ---------- tablet ---------- */
-@media(max-width:950px){
-  .hero-copy{max-width:54%}
-  .hang{right:5%;--pw:clamp(210px,27vw,260px)}
+@media(max-width:950px) {
+    .hero-copy {
+        max-width: 54%
+    }
+
+    .hang {
+        right: 5%;
+        --pw: clamp(210px, 27vw, 260px)
+    }
 }
 
 /* ---------- mobile: Polaroid hangs first, copy sits below it ---------- */
-@media(max-width:680px){
-  .hero{height:auto;min-height:0}
-  .hero-content{display:flex;flex-direction:column;height:auto;padding-top:0;padding-bottom:92px}
-  .hang{position:relative;top:auto;right:auto;order:-1;align-self:flex-end;
-    margin:calc(var(--navh) * -1) 9% 30px 0;--pw:clamp(150px,44vw,190px);--thread:calc(var(--navh) + 34px)}
-  .hero-copy{max-width:100%}
-  .hero h1{font-size:clamp(50px,14vw,78px);margin-top:26px}
-  .hero-description{max-width:100%}
+@media(max-width:680px) {
+    .hero {
+        height: auto;
+        min-height: 0
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        padding-top: 0;
+        padding-bottom: 92px
+    }
+
+    .hang {
+        position: relative;
+        top: auto;
+        right: auto;
+        order: -1;
+        align-self: flex-end;
+        margin: calc(var(--navh) * -1) 9% 30px 0;
+        --pw: clamp(150px, 44vw, 190px);
+        --thread: calc(var(--navh) + 34px)
+    }
+
+    .hero-copy {
+        max-width: 100%
+    }
+
+    .hero h1 {
+        font-size: clamp(50px, 14vw, 78px);
+        margin-top: 26px
+    }
+
+    .hero-description {
+        max-width: 100%
+    }
 }
 
 /* reduced motion: static, gently tilted Polaroid */
-@media(prefers-reduced-motion:reduce){
-  .swing,.polaroid{animation:none!important}
-  .polaroid{transition:none}
+@media(prefers-reduced-motion:reduce) {
+
+    .swing,
+    .polaroid {
+        animation: none !important
+    }
+
+    .polaroid {
+        transition: none
+    }
 }
+
 /* ==========================================================
    EDUCATION (new standalone section) — APPEND to style.css,
    after hero-update.css and sections-update.css.
    ========================================================== */
-.education{background:var(--paper);padding:114px 0;border-top:1px solid var(--line)}
-.education h2{font:700 clamp(49px,6.4vw,85px)/1.05 var(--sans);letter-spacing:-.075em;margin:17px 0 0}
-.education h2 em{font:400 1.09em var(--serif);color:var(--violet)}
-.edu-card{display:grid;gap:12px;align-content:start;padding:clamp(26px,3vw,42px);border:1px solid var(--line);border-radius:16px;background:#fbfaf6;
-  box-shadow:0 1px 0 #fff inset,0 18px 40px -26px #1c1f1c38}
-.edu-badge{justify-self:start;font:700 10.5px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3f3a73;background:#ded5ff;border-radius:40px;padding:7px 12px}
-.edu-years{font:400 clamp(44px,5.4vw,76px)/1 var(--serif);letter-spacing:-.04em;color:var(--violet);margin-top:6px}
-.edu-card h3{font:700 22px var(--sans);letter-spacing:-.05em;margin:8px 0 0}
-.edu-card .role{font-size:13px;font-weight:600;color:#282e28;margin:0}
-.edu-card p:not(.role){font-size:13px;line-height:1.75;color:#656c64;margin:4px 0 0;max-width:480px}
-@media(max-width:680px){.education{padding:85px 0}}
+.education {
+    background: var(--paper);
+    padding: 114px 0;
+    border-top: 1px solid var(--line)
+}
+
+.education h2 {
+    font: 700 clamp(49px, 6.4vw, 85px)/1.05 var(--sans);
+    letter-spacing: -.075em;
+    margin: 17px 0 0
+}
+
+.education h2 em {
+    font: 400 1.09em var(--serif);
+    color: var(--violet)
+}
+
+.edu-card {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding: clamp(26px, 3vw, 42px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fbfaf6;
+    box-shadow: 0 1px 0 #fff inset, 0 18px 40px -26px #1c1f1c38
+}
+
+.edu-badge {
+    justify-self: start;
+    font: 700 10.5px 'DM Sans', sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #3f3a73;
+    background: #ded5ff;
+    border-radius: 40px;
+    padding: 7px 12px
+}
+
+.edu-years {
+    font: 400 clamp(44px, 5.4vw, 76px)/1 var(--serif);
+    letter-spacing: -.04em;
+    color: var(--violet);
+    margin-top: 6px
+}
+
+.edu-card h3 {
+    font: 700 22px var(--sans);
+    letter-spacing: -.05em;
+    margin: 8px 0 0
+}
+
+.edu-card .role {
+    font-size: 13px;
+    font-weight: 600;
+    color: #282e28;
+    margin: 0
+}
+
+.edu-card p:not(.role) {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #656c64;
+    margin: 4px 0 0;
+    max-width: 480px
+}
+
+@media(max-width:680px) {
+    .education {
+        padding: 85px 0
+    }
+}
+
 /* Contact: copy email button + note */
-.contact-actions{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:18px;
-  margin-top:26px;
+.contact-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 26px;
 }
 
-.copy-email{
-  font:700 12px/1 'DM Sans',Arial,sans-serif;
-  color:#fff;
-  background:var(--ink);
-  border:1px solid var(--ink);
-  border-radius:50px;
-  padding:14px 22px;
-  cursor:pointer;
-  transition:transform .25s, background .25s;
-}
-.copy-email:hover{
-  transform:translateY(-2px);
-  background:#414842;
-}
-.copy-email:focus-visible{
-  outline:2px solid #665ada;
-  outline-offset:4px;
+.copy-email {
+    font: 700 12px/1 'DM Sans', Arial, sans-serif;
+    color: #fff;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 50px;
+    padding: 14px 22px;
+    cursor: pointer;
+    transition: transform .25s, background .25s;
 }
 
-.reply-note{
-  font-size:12px;
-  font-weight:600;
-  color:#4b4574;
+.copy-email:hover {
+    transform: translateY(-2px);
+    background: #414842;
 }
 
-@media(max-width:680px){
-  .contact-actions{gap:12px}
+.copy-email:focus-visible {
+    outline: 2px solid #665ada;
+    outline-offset: 4px;
+}
+
+.reply-note {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b4574;
+}
+
+@media(max-width:680px) {
+    .contact-actions {
+        gap: 12px
+    }
 }
 
 .skills {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
 .skills h4 {
-  margin: 0 0 10px;
-  font-size: 16px;
-  font-weight: 600;
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .skills p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 0;
-  margin: 0;
-  color: #666;
-  font-size: 15px;
-  line-height: 1.7;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 0;
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 .skills p span:not(:last-child)::after {
-  content: "·";
-  margin: 0 12px;
-  color: #aaa;
+    content: "·";
+    margin: 0 12px;
+    color: #aaa;
+}
+
+.ic {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    display: inline-block;
+    vertical-align: -.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.project-arrow .ic {
+    width: 17px;
+    height: 17px
+}
+
+/* SVG icons (arrows / spark) — append to style.css */
+.ic {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    display: inline-block;
+    vertical-align: -.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.project-arrow .ic {
+    width: 17px;
+    height: 17px
+}
+
+.small-button span,
+.action-main span,
+.action-text span,
+.resume-link span,
+.work-outro a span,
+.contact-email span {
+    display: inline-flex;
+    align-items: center
 }
