@@ -163,7 +163,20 @@ let tx=0,ty=0,x=0,y=0,raf=0;
 const loop=()=>{x+=(tx-x)*(calm?1:.22);y+=(ty-y)*(calm?1:.22);tag.style.transform=`translate(${x+16}px,${y+26}px)`;raf=(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3)?requestAnimationFrame(loop):0};
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;tx=e.clientX;ty=e.clientY;if(!tag.classList.contains('on')){x=tx;y=ty;tag.classList.add('on')}if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
 document.documentElement.addEventListener('mouseleave',()=>tag.classList.remove('on'));
-document.addEventListener('mouseover',e=>{const t=e.target.closest('.polaroid,a,button');tag.textContent=!t?'Hire Me!':t.closest('.polaroid')?'Hello!, That\'s me!':'Click me'});
+
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest('.polaroid, .project, a, button');
+
+  tag.textContent = !t
+    ? 'Hire Me!'
+    : t.closest('.polaroid')
+    ? "Hello! That's me!"
+    : t.closest('.project')
+    ? 'View Project'
+    : t.matches('a[download]')
+    ? 'Download'
+    : 'Click me';
+});
 })();
 </script>
 </body>
